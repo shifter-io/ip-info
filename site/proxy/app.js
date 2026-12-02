@@ -2,11 +2,13 @@ import {initShifterReveals} from './shifter-reveal.js';
 import {renderCountryOrbits} from './country-orbits.js';
 import {renderCountryMarquee} from './country-marquee.js';
 import {CountryPicker} from './country-picker.js';
+import {VpnPopup} from './vpn-popup.js';
 initShifterReveals();
 document.getElementById('proxy-retry').onclick = () => location.reload();
 await loadSharedSdk();
 const $ = id => document.getElementById(id);
 const countryPicker = new CountryPicker();
+const vpnPopup = new VpnPopup();
 const proxy = window.ShifterWebProxy.create({container:$('runtime-host')});
 let current = proxy.getState(), configured = false, landingScroll = 0, countriesLoaded = false, loading = false;
 function notice(text = '') { $('notice').textContent = text; $('notice').hidden = !text; }
@@ -62,11 +64,13 @@ $('navigate').addEventListener('submit', event => {
   event.preventDefault(); if (current.busy || !configured) return;
   // Release the mobile keyboard before the SDK opens verification.
   $('address').blur();
-  run(async () => {
-    if (document.body.classList.contains('is-browsing') && current.active) await proxy.navigate($('address').value);
+  const browsing = document.body.classList.contains('is-browsing');
+  const open = () => run(async () => {
+    if (browsing && current.active) await proxy.navigate($('address').value);
     else await proxy.search({url:$('address').value,country:$('country').value});
     if (current.active) browserMode(true);
   });
+  if (browsing || !vpnPopup.offer($('address').value, $('country').value, open)) open();
 });
 $('country').addEventListener('change', () => {
   if (!current.active || current.busy) return;

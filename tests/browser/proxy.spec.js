@@ -7,9 +7,14 @@ async function fixture(page) {
   await page.addInitScript(countries=>{window.proxyCountries=countries;},countries);
   await page.route(loader,route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.resolve('tests/browser/fixtures/proxy-sdk.js'),'utf8')}));
 }
+// A search from the landing form first offers the Residential VPN app.
+async function search(page) {
+  await page.locator('#go').click();
+  await page.locator('#vpn-popup').getByRole('button',{name:/^or open /}).click();
+}
 async function start(page) {
   await page.locator('#address').fill('example.com');
-  await page.locator('#go').click();
+  await search(page);
   await expect(page.locator('body')).toHaveClass(/is-browsing/);
 }
 test('Web Proxy keeps shared branding and navigation on desktop and mobile',async({page},info)=>{
@@ -78,9 +83,9 @@ test('SDK controls preserve the session across home, resume, navigation and coun
 });
 test('cancellation, verification rejection, country rollback and quota expiry stay SDK-driven',async({page})=>{
   await fixture(page);await page.goto('/web-proxy');
-  await page.evaluate(()=>window.proxyCancel=true);await page.locator('#address').fill('example.com');await page.locator('#go').click();
+  await page.evaluate(()=>window.proxyCancel=true);await page.locator('#address').fill('example.com');await search(page);
   await expect(page.locator('body')).not.toHaveClass(/is-browsing/);await expect(page.locator('#notice')).toBeHidden();
-  await page.evaluate(()=>{window.proxyCancel=false;window.proxyReject=true;});await page.locator('#go').click();
+  await page.evaluate(()=>{window.proxyCancel=false;window.proxyReject=true;});await search(page);
   await expect(page.locator('#notice')).toContainText('Verification failed');
   await page.evaluate(()=>window.proxyReject=false);await start(page);
   await page.evaluate(()=>window.proxyCountryFailure=true);
@@ -164,4 +169,53 @@ test('approved country artwork animates with the SDK blocked and respects reduce
   expect(await track.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
   expect(await orbit.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
   await expect(page.locator('.orbit-flag')).toHaveCount(12);
+});
+const systems={
+  macos:{platform:'MacIntel',agent:'Macintosh; Intel Mac OS X 10_15_7',label:'Download for macOS',file:'pkg'},
+  windows:{platform:'Win32',agent:'Windows NT 10.0; Win64; x64',label:'Download for Windows',file:'exe'},
+  linux:{platform:'Linux x86_64',agent:'X11; Linux x86_64',label:'Download for Linux',file:'AppImage'},
+  android:{platform:'Linux armv8l',agent:'Linux; Android 14; Pixel 8',label:'Download the Android app',file:'apk'},
+  chromebook:{platform:'Linux x86_64',agent:'X11; CrOS x86_64 14541.0.0',label:'Download the Android app',file:'apk'},
+  iphone:{platform:'iPhone',agent:'iPhone; CPU iPhone OS 18_0 like Mac OS X'}
+};
+async function pretend(page,{platform,agent}) {
+  await page.addInitScript(({platform,agent})=>{
+    Object.defineProperty(navigator,'platform',{get:()=>platform});
+    Object.defineProperty(navigator,'userAgentData',{get:()=>undefined});
+    Object.defineProperty(navigator,'userAgent',{get:()=>`Mozilla/5.0 (${agent}) AppleWebKit/537.36`});
+  },{platform,agent});
+}
+for (const [name,system] of Object.entries(systems)) test(`the Residential VPN pop-up offers the right app on ${name}`,async({page})=>{
+  await pretend(page,system);await fixture(page);await page.goto('/web-proxy');
+  await page.locator('#address').fill('example.com');await page.locator('#go').click();
+  if(!system.label) { await expect(page.locator('body')).toHaveClass(/is-browsing/);await expect(page.locator('#vpn-popup')).toHaveCount(0);return; }
+  await expect(page.locator('#vpn-popup')).toBeVisible();
+  await expect(page.getByRole('link',{name:system.label,exact:true})).toHaveAttribute('href',`https://residential-vpn.b-cdn.net/residential-vpn.${system.file}`);
+  expect(await page.evaluate(()=>window.proxyCalls)).toEqual([]);
+});
+test('the Residential VPN pop-up stays open on an outside tap, traps focus and opens the website once',async({page})=>{
+  await pretend(page,systems.macos);await fixture(page);await page.goto('/web-proxy');
+  const popup=page.locator('#vpn-popup');
+  await page.locator('#go').click();await expect(popup).toBeHidden(); // Empty address.
+  await page.locator('#country-trigger').click();await page.locator('#country-search').fill('Germany');
+  await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
+  for (const leave of [()=>page.getByRole('button',{name:'Close and continue'}).click(),()=>page.keyboard.press('Escape')]) {
+    await page.locator('#address').fill('https://www.example.com/path');await page.locator('#go').click();
+    await expect(popup).toContainText('or open example.com in the browser');
+    await expect(popup).toContainText('Vodafone');
+    await popup.click({position:{x:5,y:5}});await expect(popup).toBeVisible();
+    for(let i=0;i<9;i++) { await page.keyboard.press('Tab');expect(await popup.evaluate(node=>node.contains(document.activeElement))).toBe(true); }
+    await leave();await expect(popup).toBeHidden();
+    await expect(page.locator('body')).toHaveClass(/is-browsing/);
+    await page.locator('#home').click();
+  }
+  expect(await page.evaluate(()=>window.proxyCalls)).toEqual(Array(2).fill(['search',{url:'https://www.example.com/path',country:'de'}]));
+  for (const width of [1440,768,390,320]) {
+    await page.setViewportSize({width,height:844});
+    await page.locator('#address').fill('example.com');await page.locator('#go').click();
+    expect(await popup.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
+    const inside=await popup.locator('.vpn-route').evaluate(node=>{const box=node.getBoundingClientRect();return [...node.querySelectorAll('.vpn-node,.vpn-tree')].every(part=>{const r=part.getBoundingClientRect();return r.left>=box.left&&r.right<=box.right;});});
+    expect(inside).toBe(true);
+    await page.keyboard.press('Escape');await page.locator('#home').click();
+  }
 });
