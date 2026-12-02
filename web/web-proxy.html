@@ -75,6 +75,13 @@ body:is([data-page="/terms"],[data-page="/privacy"],[data-page="/cookies"],[data
   .header-inner > .nav a[aria-current="page"] { background:#2b7fff15; color:#8bbaff; }
   .hero, .page-hero { padding-top:64px; }
 }
+
+/* One quiet focus border, matching the web proxy's URL field. */
+#ip-input { transition:border-color .15s ease, box-shadow .15s ease; }
+#ip-input:focus { outline:none; border-color:#65748c; box-shadow:0 0 0 3px #91a0b70c; }
+@media(forced-colors:active) {
+  #ip-input:focus { outline:2px solid Highlight; outline-offset:-2px; }
+}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://shifter.io/#organization", "name": "Shifter", "url": "https://shifter.io"}, {"@type": "WebSite", "@id": "https://ip-info.com/#website", "name": "IP Info", "url": "https://ip-info.com/", "publisher": {"@id": "https://shifter.io/#organization"}}, {"@type": "WebApplication", "name": "IP Info Web Proxy", "url": "https://ip-info.com/web-proxy", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://shifter.io/#organization"}, "description": "Explore websites from another country with IP Info\u2019s free web proxy, powered by Shifter. Choose a location, enter a URL and start browsing.", "image": "https://ip-info.com/meta/web-proxy.png"}]}</script><style>/* Approved Shifter proxy presentation, scoped to IP Info content. */
 #web-proxy{
   font-family:Geist,Arial,sans-serif;

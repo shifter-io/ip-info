@@ -74,3 +74,10 @@ body:is([data-page="/terms"],[data-page="/privacy"],[data-page="/cookies"],[data
   .header-inner > .nav a[aria-current="page"] { background:#2b7fff15; color:#8bbaff; }
   .hero, .page-hero { padding-top:64px; }
 }
+
+/* One quiet focus border, matching the web proxy's URL field. */
+#ip-input { transition:border-color .15s ease, box-shadow .15s ease; }
+#ip-input:focus { outline:none; border-color:#65748c; box-shadow:0 0 0 3px #91a0b70c; }
+@media(forced-colors:active) {
+  #ip-input:focus { outline:2px solid Highlight; outline-offset:-2px; }
+}
