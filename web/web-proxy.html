@@ -1586,6 +1586,87 @@ body > .shifter-web-proxy-backdrop > .shifter-web-proxy-verification {
   #web-proxy .vpn-body .vpn-offered { font-size:11.5px; }
 }
 @media(prefers-reduced-motion:reduce) { #web-proxy .vpn *, #web-proxy .vpn *::before { animation:none; } }
+/* Countdown in the X (versions b and d), arrow of "Get it free" (c and d). */
+#web-proxy .vpn-x:disabled { cursor:default; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; opacity:1; }
+#web-proxy .vpn-x:disabled:hover { background:#ffffff0f; color:#98a2b3; }
+#web-proxy .vpn-x:disabled svg { display:none; }
+#web-proxy .vpn-download .vpn-out { width:17px; height:17px; transform:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+#web-proxy .vpn-out[hidden], #web-proxy .big .vpn-route, #web-proxy .vpn:not(.big) .vpn-mv, #web-proxy .vpn:not(.big) .vpn-tour { display:none; }
+/* Designs 3 and 4. Only opacity is animated. */
+@keyframes vpn-tour {
+  0% { opacity: 0; }
+  2%, 24% { opacity: 1; }
+  26%, 100% { opacity: 0; }
+}
+@media (min-width: 641px) {
+  #web-proxy .vpn-mv { display: none; }
+  #web-proxy .vpn.big { grid-template-columns: minmax(0, 1fr); }
+  #web-proxy .big .vpn-card { width: 880px; background: radial-gradient(90% 100% at 75% 0%, #1b3c78 0%, #0f1a33 55%, #121827 100%); }
+  #web-proxy .big .vpn-body { justify-items: center; gap: 18px; padding: 44px 44px 30px; }
+  #web-proxy .big .vpn-body h2 { font-size: 40px; letter-spacing: -0.03em; }
+  #web-proxy .big .vpn-body p:not(.vpn-offered) { font-size: 16.5px; }
+  #web-proxy .big .vpn-download { width: min(420px, 100%); height: 56px; font-size: 17px; }
+  #web-proxy .big .vpn-body .vpn-offered { padding: 0; background: none; }
+  #web-proxy .vpn-tour { height: 262px; padding: 0 44px; overflow: hidden; }
+  #web-proxy .vpn-brow { height: 320px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px 14px 0 0; background: #0b0f1a; }
+  #web-proxy .vpn-bar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 12px; color: #98a2b3; }
+  #web-proxy .vpn-bar > i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #2a3142; }
+  #web-proxy .vpn-tab { position: relative; min-width: 104px; margin-left: 6px; padding: 5px 10px; text-align: center; }
+  #web-proxy .vpn-tab::before { content: ''; position: absolute; inset: 0; border-radius: 7px; background: #1b2336; }
+  #web-proxy .vpn-tab span { position: relative; }
+  #web-proxy .vpn-ip { display: grid; min-width: 0; margin-left: auto; }
+  #web-proxy .vpn-ip span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: flex-end; gap: 7px; color: #f4f6fa; white-space: nowrap; }
+  #web-proxy .vpn-ip img { width: 14px; height: 14px; border-radius: 50%; object-fit: cover; }
+  #web-proxy .vpn-views { position: relative; }
+  #web-proxy .vpn-view { position: absolute; inset: 18px 22px auto; display: grid; gap: 12px; }
+  #web-proxy .vpn-view b { display: block; height: 40px; border-radius: 8px; background: #1a2133; }
+  #web-proxy .vpn-tab::before,#web-proxy .vpn-ip span,#web-proxy .vpn-view { opacity: 0; animation: vpn-tour 16s linear infinite; animation-delay: calc(var(--i) * 4s - 16s); }
+  #web-proxy .vpn-v0 { grid-template-columns: 1.7fr 1fr; }
+  #web-proxy .vpn-v0 b { height: 56px; }
+  #web-proxy .vpn-v0 b:nth-child(1) { grid-row: span 3; height: 192px; background: linear-gradient(135deg, #24345c, #1a2133); }
+  #web-proxy .vpn-v1 b { height: 16px; }
+  #web-proxy .vpn-v1 b:nth-child(1) { width: 55%; background: #2a3756; }
+  #web-proxy .vpn-v1 b:nth-child(2) { height: 92px; background: linear-gradient(90deg, #24345c, #1a2133); }
+  #web-proxy .vpn-v1 b:nth-child(4) { width: 80%; }
+  #web-proxy .vpn-v2 { grid-template-columns: repeat(5, 1fr); }
+  #web-proxy .vpn-v2 b { height: 150px; }
+  #web-proxy .vpn-v2 b:nth-child(n + 6) { height: 12px; background: #2a3756; }
+  #web-proxy .vpn-v3 { grid-template-columns: 40px 1fr; }
+  #web-proxy .vpn-v3 b:nth-child(odd) { border-radius: 50%; background: #2a3756; }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  #web-proxy .big .vpn-body { padding-inline: 28px; }
+  #web-proxy .vpn-tour { padding: 0 28px; }
+  #web-proxy .vpn-tab { min-width: 84px; margin-left: 2px; padding: 5px 6px; }
+}
+@media (max-width: 640px) {
+  #web-proxy .vpn-tour { display: none; }
+  #web-proxy .vpn.big { display: block; overflow: hidden; }
+  #web-proxy .big .vpn-card { display: flex; flex-direction: column; height: 100vh; height: 100dvh; border: 0; border-radius: 0; background: linear-gradient(180deg, #173468 0%, #101c38 42%, #121827 66%); }
+  #web-proxy .big .vpn-x { top: 14px; right: 14px; width: 38px; height: 38px; background: rgba(10, 16, 30, 0.55); }
+  #web-proxy .vpn-mv { position: relative; display: flex; flex: 1; justify-content: center; min-height: 0; overflow: hidden; }
+  #web-proxy .vpn-mv::after { content: ''; position: absolute; inset: auto 0 0; height: 70px; background: linear-gradient(transparent, #121a2c); }
+  #web-proxy .vpn-ph { flex: none; width: min(68vw, 270px); height: 520px; margin-top: clamp(26px, 6vh, 56px); overflow: hidden; border: 8px solid #060911; border-bottom: 0; border-radius: 40px 40px 0 0; outline: 1px solid rgba(255, 255, 255, 0.16); background: #0c1222; }
+  #web-proxy .vpn-isl { width: 74px; height: 20px; margin: 9px auto 0; border-radius: 99px; background: #060911; }
+  #web-proxy .vpn-app { display: grid; justify-items: center; padding: 20px 16px; }
+  #web-proxy .vpn-app .vpn-logo { width: 84px; height: 84px; border-radius: 18px; outline: 1px solid rgba(255, 255, 255, 0.14); }
+  #web-proxy .vpn-st { display: flex; align-items: center; gap: 7px; margin-top: 16px; font-size: 17px; font-weight: 600; }
+  #web-proxy .vpn-st::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #00bc7d; }
+  #web-proxy .vpn-rows { display: grid; gap: 8px; width: 100%; margin-top: 18px; }
+  #web-proxy .vpn-rows span { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 11px 12px; border-radius: 12px; background: #161e33; font-size: 14px; font-weight: 500; line-height: 1.4; }
+  #web-proxy .vpn-rows span:first-child { background: #1d4fa8; }
+  #web-proxy .vpn-rows img { flex: none; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+  #web-proxy .vpn-rows svg { flex: none; width: 16px; height: 16px; margin-left: auto; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  #web-proxy .big .vpn-body { flex: none; padding: 20px 20px max(18px, env(safe-area-inset-bottom)); }
+  #web-proxy .big .vpn-body h2 { font-size: clamp(26px, 8.4vw, 34px); }
+  #web-proxy .big .vpn-body p:not(.vpn-offered) { font-size: 16px; }
+  #web-proxy .big .vpn-download { height: 56px; font-size: 17px; }
+  #web-proxy .big .vpn-body .vpn-offered { margin: 0; padding: 0; background: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #web-proxy .vpn-tab::before,#web-proxy .vpn-ip span,#web-proxy .vpn-view { animation: none; }
+  #web-proxy .vpn-tab:first-of-type::before,#web-proxy .vpn-ip span:first-child,#web-proxy .vpn-v0 { opacity: 1; }
+}
 </style></head>
 <body data-page="/web-proxy" data-ga4="__GA4_ID__"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="IP Info home">IP Info<span class="brand-divider" aria-hidden="true"></span><span class="by">by</span><span class="shifter-logo" aria-label="Shifter"><svg viewBox="0 0 535 145" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M26.7858 128.075C15.955 121.391 -4.55983 110.677 0.910632 92.898C3.57648 87.0276 8.60887 83.0915 15.1358 83.2567C19.7427 83.3759 23.4286 84.0191 27.5502 89.9677C31.6718 95.9162 33.1463 98.6433 37.934 104.415C42.7218 110.187 49.0178 115.411 55.623 118.744C66.9222 124.448 80.7875 116.349 84.7639 105.085C88.7403 93.8212 81.9794 81.0672 69.8175 78.9171C54.647 76.2377 50.1838 93.2434 40.3731 90.0148C35.5637 88.4283 33.6613 82.6209 35.1378 77.5879C41.7401 55.0044 59.1324 18.5888 81.5615 8.4464C93.7687 2.93477 108.266 6.86834 114.392 18.9125C119.764 29.4792 114.387 39.9149 104.548 46.2655C88.6631 56.5281 61.5111 57.8304 50.4586 73.7111C65.0566 63.8908 90.9791 58.4352 104.548 73.7111C114.589 85.0151 115.926 101.404 108.28 114.671C99.7846 129.408 84.4641 138.796 67.5721 139.887C53.0103 140.831 39.251 135.771 26.7863 128.087L26.7858 128.075Z" fill="#2B7FFF"></path><path d="M14.3942 67.7287C5.21554 67.2725 -0.357863 59.6862 0.0178725 51.5274C0.393608 43.3685 6.87057 36.7395 15.5751 37.0079C24.2796 37.2763 30.1841 44.5226 30.1304 52.4309C30.0767 60.3392 23.555 68.1939 14.3942 67.7377V67.7287Z" fill="#2B7FFF"></path><path d="M200.27 117.406C193.746 117.406 188.082 116.391 183.277 114.359C178.512 112.289 174.781 109.34 172.086 105.512C169.391 101.684 167.887 97.1328 167.574 91.8594H180.816C181.09 95.0234 182.105 97.6602 183.863 99.7695C185.66 101.84 187.984 103.383 190.836 104.398C193.688 105.414 196.812 105.922 200.211 105.922C203.922 105.922 207.242 105.336 210.172 104.164C213.102 102.992 215.387 101.352 217.027 99.2422C218.707 97.0938 219.547 94.5938 219.547 91.7422C219.547 89.1641 218.805 87.0547 217.32 85.4141C215.875 83.7734 213.902 82.4258 211.402 81.3711C208.902 80.2773 206.09 79.3203 202.965 78.5L192.711 75.6875C185.68 73.8125 180.133 71.0195 176.07 67.3086C172.008 63.5586 169.977 58.6562 169.977 52.6016C169.977 47.5625 171.324 43.168 174.02 39.418C176.754 35.668 180.445 32.7578 185.094 30.6875C189.781 28.5781 195.035 27.5234 200.855 27.5234C206.793 27.5234 212.008 28.5781 216.5 30.6875C221.031 32.7578 224.605 35.6094 227.223 39.2422C229.879 42.8359 231.266 46.957 231.383 51.6055H218.609C218.141 47.582 216.266 44.457 212.984 42.2305C209.742 40.0039 205.602 38.8906 200.562 38.8906C197.047 38.8906 193.961 39.457 191.305 40.5898C188.688 41.6836 186.656 43.207 185.211 45.1602C183.805 47.1133 183.102 49.3594 183.102 51.8984C183.102 54.6328 183.941 56.8594 185.621 58.5781C187.34 60.2969 189.41 61.6641 191.832 62.6797C194.293 63.6562 196.656 64.457 198.922 65.082L207.418 67.3672C210.191 68.0703 213.043 69.0078 215.973 70.1797C218.902 71.3516 221.617 72.8945 224.117 74.8086C226.656 76.6836 228.688 79.0273 230.211 81.8398C231.773 84.6133 232.555 87.9727 232.555 91.918C232.555 96.8008 231.285 101.176 228.746 105.043C226.207 108.871 222.535 111.898 217.73 114.125C212.926 116.312 207.105 117.406 200.27 117.406ZM258.537 77.1523V116H245.881V28.6953H258.362V61.2734H259.241C260.764 57.7188 263.088 54.9062 266.213 52.8359C269.377 50.7266 273.498 49.6719 278.577 49.6719C283.069 49.6719 286.995 50.5898 290.354 52.4258C293.713 54.2617 296.33 57.0156 298.205 60.6875C300.12 64.3594 301.077 68.9297 301.077 74.3984V116H288.303V75.9219C288.303 71.0781 287.053 67.3281 284.553 64.6719C282.092 62.0156 278.655 60.6875 274.241 60.6875C271.194 60.6875 268.498 61.3516 266.155 62.6797C263.811 63.9688 261.955 65.8242 260.588 68.2461C259.221 70.668 258.537 73.6367 258.537 77.1523ZM316.864 116V50.4922H329.52V116H316.864ZM323.251 40.4141C321.024 40.4141 319.13 39.6719 317.567 38.1875C316.005 36.7031 315.223 34.9258 315.223 32.8555C315.223 30.7461 316.005 28.9492 317.567 27.4648C319.13 25.9805 321.024 25.2383 323.251 25.2383C325.438 25.2383 327.313 25.9805 328.876 27.4648C330.477 28.9492 331.278 30.7461 331.278 32.8555C331.278 34.9258 330.477 36.7031 328.876 38.1875C327.313 39.6719 325.438 40.4141 323.251 40.4141ZM376.48 50.4922V60.7461H339.507V50.4922H376.48ZM349.585 116V42.875C349.585 38.8125 350.484 35.4336 352.28 32.7383C354.116 30.0039 356.499 27.9727 359.429 26.6445C362.398 25.2773 365.581 24.5938 368.98 24.5938C371.597 24.5938 373.823 24.8086 375.659 25.2383C377.495 25.668 378.843 26.0391 379.702 26.3516L376.655 36.6641C376.07 36.4688 375.308 36.2539 374.37 36.0195C373.472 35.7852 372.339 35.668 370.972 35.668C367.886 35.668 365.659 36.4492 364.292 38.0117C362.925 39.5352 362.241 41.7617 362.241 44.6914V116H349.585ZM418.634 50.4922V60.7461H382.892V50.4922H418.634ZM392.443 34.9062H405.158V96.7812C405.158 99.7891 405.783 101.996 407.033 103.402C408.283 104.77 410.295 105.453 413.068 105.453C413.732 105.453 414.435 105.414 415.177 105.336C415.959 105.258 416.74 105.141 417.521 104.984L419.923 115.531C418.634 115.961 417.228 116.293 415.705 116.527C414.181 116.762 412.658 116.879 411.134 116.879C405.47 116.879 400.939 115.297 397.541 112.133C394.142 108.93 392.443 104.672 392.443 99.3594V34.9062ZM458.855 117.348C452.449 117.348 446.902 115.961 442.215 113.188C437.527 110.414 433.914 106.508 431.375 101.469C428.875 96.3906 427.625 90.4727 427.625 83.7148C427.625 76.9961 428.855 71.0781 431.316 65.9609C433.816 60.8438 437.312 56.8594 441.805 54.0078C446.336 51.1172 451.648 49.6719 457.742 49.6719C461.453 49.6719 465.047 50.2773 468.523 51.4883C472 52.6992 475.125 54.6133 477.898 57.2305C480.672 59.8477 482.859 63.2461 484.461 67.4258C486.102 71.6055 486.922 76.6445 486.922 82.543V87.1133H434.832V77.5625H480.359L474.441 80.7266C474.441 76.7031 473.816 73.1484 472.566 70.0625C471.316 66.9766 469.441 64.5742 466.941 62.8555C464.48 61.0977 461.414 60.2188 457.742 60.2188C454.07 60.2188 450.926 61.0977 448.309 62.8555C445.73 64.6133 443.758 66.9375 442.391 69.8281C441.023 72.7188 440.34 75.8828 440.34 79.3203V85.8242C440.34 90.3164 441.121 94.125 442.684 97.25C444.246 100.375 446.414 102.758 449.188 104.398C452 106.039 455.262 106.859 458.973 106.859C461.395 106.859 463.582 106.508 465.535 105.805C467.527 105.102 469.246 104.047 470.691 102.641C472.137 101.234 473.23 99.4961 473.973 97.4258L486.043 99.7109C485.066 103.227 483.348 106.312 480.887 108.969C478.426 111.625 475.32 113.695 471.57 115.18C467.859 116.625 463.621 117.348 458.855 117.348ZM499.428 116V50.4922H511.674V60.9805H512.377C513.588 57.4648 515.698 54.6914 518.705 52.6602C521.752 50.5898 525.19 49.5547 529.018 49.5547C529.799 49.5547 530.717 49.5938 531.772 49.6719C532.866 49.7109 533.745 49.7695 534.409 49.8477V62.0352C533.901 61.8789 532.983 61.7227 531.655 61.5664C530.366 61.4102 529.057 61.332 527.729 61.332C524.721 61.332 522.026 61.9766 519.643 63.2656C517.299 64.5156 515.444 66.2539 514.077 68.4805C512.748 70.668 512.084 73.207 512.084 76.0977V116H499.428Z" fill="#FAFAFA"></path></svg></span></a><button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav id="main-navigation" class="nav" aria-label="Main navigation"><a href="docs.html">Documentation</a><a href="web-proxy.html" aria-current="page">Web Proxy</a><a href="ai.html">For AI agents</a><a href="about.html">About</a></nav><a class="button primary small header-action" href="index.html#lookup">Check an IP <span aria-hidden="true">↗</span></a></div></header>
 <main id="main"><div id="web-proxy"><svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -1716,20 +1797,22 @@ body > .shifter-web-proxy-backdrop > .shifter-web-proxy-verification {
 <template id="vpn-popup-template">
   <div class="vpn" id="vpn-popup" role="dialog" aria-modal="true" aria-labelledby="vpn-title" hidden>
     <div class="vpn-card" tabindex="-1">
-      <button type="button" class="vpn-x" data-vpn="close" aria-label="Close and continue"><svg class="icon"><use href="#close"/></svg></button>
+      <button type="button" class="vpn-x" data-vpn="close" aria-label="Close and continue"><svg class="icon"><use href="#close"/></svg><span data-vpn="count" hidden></span></button>
       <div class="vpn-route" aria-hidden="true">
         <div class="vpn-node"><span class="vpn-device"><span class="vpn-screen"><svg class="vpn-logo"><use href="#vpn-logo"/></svg><span class="vpn-ok"><img alt="" data-vpn="flag"><i></i></span></span></span><small data-vpn="device"></small></div>
         <span class="vpn-wire"><i></i></span>
         <div class="vpn-node"><span class="vpn-hub"><svg class="vpn-logo"><use href="#vpn-logo"/></svg></span><small><b>Residential VPN</b></small></div>
         <div class="vpn-tree"><svg viewBox="0 0 100 100" preserveAspectRatio="none" data-vpn="fan"></svg><div data-vpn="isps"></div></div>
       </div>
+      <div class="vpn-mv" aria-hidden="true" data-vpn="app"></div>
       <div class="vpn-body">
-        <h2 id="vpn-title">Free Residential VPN</h2>
-        <p>Browse through <b>real residential IPs</b>: <b class="hl">205M+ IPs</b> in <b class="hl">120 countries</b>, <b>free forever</b>.</p>
-        <a class="vpn-download" data-vpn="download" target="_blank" rel="noopener"><svg><use data-vpn="glyph"/></svg><span></span></a>
+        <h2 id="vpn-title" data-vpn="title">Free Residential VPN</h2>
+        <p data-vpn="text">Browse through <b>real residential IPs</b>: <b class="hl">205M+ IPs</b> in <b class="hl">120 countries</b>, <b>free forever</b>.</p>
+        <a class="vpn-download" data-vpn="download" target="_blank" rel="noopener"><svg><use data-vpn="glyph"/></svg><span></span><svg class="vpn-out" viewBox="0 0 24 24" data-vpn="out"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <button type="button" class="vpn-go" data-vpn="continue">or open <span data-vpn="site"></span> in the browser <svg class="icon"><use href="#arrow"/></svg></button>
         <p class="vpn-offered"><a href="https://residentialvpn.io/?utm_source=ip-info.com&amp;utm_medium=web_proxy_popup&amp;utm_content=footer" target="_blank" rel="noopener"><svg class="vpn-logo"><use href="#vpn-logo"/></svg><b>Residential VPN</b></a> is a product offered by <span><img src="data:image/svg+xml;base64,PHN2ZwogICAgICB2aWV3Qm94PSIwIDAgMTIwIDE0NSIKICAgICAgZmlsbD0ibm9uZSIKICAgICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgoKICAgID4KCiAgICAgIDxwYXRoCiAgICAgICAgZD0iTTI2Ljc4NTggMTI4LjA3NUMxNS45NTUgMTIxLjM5MSAtNC41NTk4MyAxMTAuNjc3IDAuOTEwNjMyIDkyLjg5OEMzLjU3NjQ4IDg3LjAyNzYgOC42MDg4NyA4My4wOTE1IDE1LjEzNTggODMuMjU2N0MxOS43NDI3IDgzLjM3NTkgMjMuNDI4NiA4NC4wMTkxIDI3LjU1MDIgODkuOTY3N0MzMS42NzE4IDk1LjkxNjIgMzMuMTQ2MyA5OC42NDMzIDM3LjkzNCAxMDQuNDE1QzQyLjcyMTggMTEwLjE4NyA0OS4wMTc4IDExNS40MTEgNTUuNjIzIDExOC43NDRDNjYuOTIyMiAxMjQuNDQ4IDgwLjc4NzUgMTE2LjM0OSA4NC43NjM5IDEwNS4wODVDODguNzQwMyA5My44MjEyIDgxLjk3OTQgODEuMDY3MiA2OS44MTc1IDc4LjkxNzFDNTQuNjQ3IDc2LjIzNzcgNTAuMTgzOCA5My4yNDM0IDQwLjM3MzEgOTAuMDE0OEMzNS41NjM3IDg4LjQyODMgMzMuNjYxMyA4Mi42MjA5IDM1LjEzNzggNzcuNTg3OUM0MS43NDAxIDU1LjAwNDQgNTkuMTMyNCAxOC41ODg4IDgxLjU2MTUgOC40NDY0QzkzLjc2ODcgMi45MzQ3NyAxMDguMjY2IDYuODY4MzQgMTE0LjM5MiAxOC45MTI1QzExOS43NjQgMjkuNDc5MiAxMTQuMzg3IDM5LjkxNDkgMTA0LjU0OCA0Ni4yNjU1Qzg4LjY2MzEgNTYuNTI4MSA2MS41MTExIDU3LjgzMDQgNTAuNDU4NiA3My43MTExQzY1LjA1NjYgNjMuODkwOCA5MC45NzkxIDU4LjQzNTIgMTA0LjU0OCA3My43MTExQzExNC41ODkgODUuMDE1MSAxMTUuOTI2IDEwMS40MDQgMTA4LjI4IDExNC42NzFDOTkuNzg0NiAxMjkuNDA4IDg0LjQ2NDEgMTM4Ljc5NiA2Ny41NzIxIDEzOS44ODdDNTMuMDEwMyAxNDAuODMxIDM5LjI1MSAxMzUuNzcxIDI2Ljc4NjMgMTI4LjA4N0wyNi43ODU4IDEyOC4wNzVaIgogICAgICAgIGZpbGw9IiMyQjdGRkYiCiAgICAgIC8+CiAgICAgIDxwYXRoCiAgICAgICAgZD0iTTE0LjM5NDIgNjcuNzI4N0M1LjIxNTU0IDY3LjI3MjUgLTAuMzU3ODYzIDU5LjY4NjIgMC4wMTc4NzI1IDUxLjUyNzRDMC4zOTM2MDggNDMuMzY4NSA2Ljg3MDU3IDM2LjczOTUgMTUuNTc1MSAzNy4wMDc5QzI0LjI3OTYgMzcuMjc2MyAzMC4xODQxIDQ0LjUyMjYgMzAuMTMwNCA1Mi40MzA5QzMwLjA3NjcgNjAuMzM5MiAyMy41NTUgNjguMTkzOSAxNC4zOTQyIDY3LjczNzdWNjcuNzI4N1oiCiAgICAgICAgZmlsbD0iIzJCN0ZGRiIKICAgICAgLz4KCiAgICAgIDwvc3ZnPgo=" alt=""><b>Shifter</b>, for free.</span></p>
       </div>
+      <div class="vpn-tour" aria-hidden="true" data-vpn="tour"></div>
     </div>
   </div>
 </template>
@@ -2035,13 +2118,22 @@ function initShifterReveals() {
 }
 
 // Offers the free Residential VPN app before a website opens from the landing
-// form. Nothing is measured or stored.
+// form, as one of 16 variations: a design (1 to 4) and a version letter.
+// Designs: 1 Residential VPN, 2 web proxy words, 3 and 4 the same two, bigger.
+// Versions: a download, b download with the X after 5 seconds, c and d the same
+// two opening residentialvpn.io. The browser picks one and keeps it. What people
+// press is counted by Shifter; the address they want to open is never sent.
+const VPN_VARIANTS = [1,2,3,4].flatMap(design => ['a','b','c','d'].map(version => design + version));
+const VPN_KEY = 'ipinfo-vpn-popup-v1';
+const VPN_EVENTS = 'https://shifter.io/panel/api/popup-event';
+// Answers with the visitor's IPv4. Asked only after a press on the main button.
+const VPN_IPV4 = 'https://thrum.residentialvpn.io/ip';
 const VPN_CDN = 'https://residential-vpn.b-cdn.net/residential-vpn.';
 const VPN_APPS = {
-  macos:{file:'pkg', label:'Download for macOS', device:'Your Mac'},
-  windows:{file:'exe', label:'Download for Windows', device:'Your Windows PC'},
-  linux:{file:'AppImage', label:'Download for Linux', device:'Your Linux computer'},
-  android:{file:'apk', label:'Download the Android app', device:'Your Android phone'}
+  macos:{file:'pkg', label:'Download for macOS', name:'macOS', device:'Your Mac'},
+  windows:{file:'exe', label:'Download for Windows', name:'Windows', device:'Your Windows PC'},
+  linux:{file:'AppImage', label:'Download for Linux', name:'Linux', device:'Your Linux computer'},
+  android:{file:'apk', label:'Download the Android app', name:'Android', device:'Your Android phone'}
 };
 function vpnSystem() {
   const agent = navigator.userAgent, platform = navigator.userAgentData?.platform || navigator.platform || '';
@@ -2056,6 +2148,36 @@ function vpnSite(address) {
     return host.includes('.') ? host.replace(/^www\./,'') : null;
   } catch { return null; }
 }
+// Storage can be blocked: then the choice lasts for this page only.
+function vpnKept(name, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(VPN_KEY + name) || '';
+    localStorage.setItem(VPN_KEY + name, value);
+  } catch { /* blocked */ }
+  return '';
+}
+function vpnVariant() {
+  // ?popup=3b shows one variation, never on the live site.
+  const forced = location.hostname !== 'ip-info.com' && new URLSearchParams(location.search).get('popup');
+  if (VPN_VARIANTS.includes(forced)) return forced;
+  const kept = vpnKept('');
+  if (VPN_VARIANTS.includes(kept)) return kept;
+  const variant = VPN_VARIANTS[Math.floor(Math.random() * VPN_VARIANTS.length)];
+  vpnKept('', variant);
+  return variant;
+}
+const vpnId = () => [...crypto.getRandomValues(new Uint8Array(8))].map(byte => byte.toString(16).padStart(2,'0')).join('');
+function vpnVisitor() {
+  const kept = vpnKept('-id');
+  if (/^[a-f0-9]{16}$/.test(kept)) return kept;
+  const id = vpnId();
+  vpnKept('-id', id);
+  return id;
+}
+// The page sends no referrer; these requests carry only the site's origin.
+function vpnSend(event) {
+  fetch(VPN_EVENTS,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify(event)}).catch(() => {});
+}
 class VpnPopup {
   constructor() {
     this.system = vpnSystem();
@@ -2063,23 +2185,103 @@ class VpnPopup {
     document.getElementById('web-proxy').append(document.getElementById('vpn-popup-template').content.cloneNode(true));
     this.root = document.getElementById('vpn-popup');
     const app = VPN_APPS[this.system], download = this.part('download');
+    this.variant = vpnVariant();
+    const [design, version] = this.variant;
+    this.big = design > 2;
+    this.waits = version === 'b' || version === 'd';
+    this.visits = version === 'c' || version === 'd';
+    this.visitor = vpnVisitor();
+    this.did = new Set(vpnKept('-did').split(',').filter(Boolean));
+    if (design === '2' || design === '4') {
+      this.part('title').textContent = 'Free Web Proxy App';
+      this.part('text').innerHTML = 'Install our free <b class="hl">Residential VPN</b> app once, then use <b>your own browser</b>.';
+    }
+    this.root.classList.toggle('big', this.big);
+    if (this.big) this.later(() => this.picture(document.getElementById('country').value || 'us'));
     this.root.dataset.system = this.system;
     this.part('device').textContent = app.device;
-    download.href = VPN_CDN + app.file;
-    download.querySelector('span').textContent = app.label;
+    download.href = this.visits ? `https://residentialvpn.io/?utm_source=ip-info.com&utm_medium=web_proxy_popup&utm_content=popup_${this.variant}` : VPN_CDN + app.file;
+    download.querySelector('span').textContent = this.visits ? `Get it free for ${app.name}` : app.label;
+    this.part('out').toggleAttribute('hidden', !this.visits);
     this.part('glyph').setAttribute('href','#vpn-' + this.system);
     // A tap outside the card does nothing.
-    for (const name of ['close','continue']) this.part(name).onclick = () => this.close(true);
-    download.onclick = () => this.close(false);
+    for (const name of ['close','continue']) this.part(name).onclick = () => this.close(true, name);
+    download.onclick = () => { this.close(false, this.visits ? 'site' : 'download'); this.trackIpv4(); };
+    // Tab closed or page left with nothing pressed.
+    addEventListener('pagehide', () => { if (!this.root.hidden) vpnSend(this.event('leave')); });
     this.root.addEventListener('keydown', event => this.key(event));
   }
   part(name) { return this.root.querySelector(`[data-vpn="${name}"]`); }
+  later(work) { 'requestIdleCallback' in window ? requestIdleCallback(work,{timeout:4000}) : setTimeout(work,200); }
+  event(action) {
+    const {id, at} = this.view;
+    return {v:id, u:this.visitor, p:this.variant, e:action, o:this.system, l:'en', t:Math.round(performance.now() - at)};
+  }
+  // After paint. `f` lists what this visitor does for the first time, so people
+  // are counted with daily totals only.
+  track(action) {
+    const event = this.event(action);
+    setTimeout(() => {
+      const names = [action];
+      if (action === 'download' || action === 'site') names.push('main');
+      if (action !== 'shown') names.push('acted');
+      const first = names.filter(name => !this.did.has(name));
+      first.forEach(name => this.did.add(name));
+      if (first.length) vpnKept('-did', [...this.did].join(','));
+      vpnSend({...event, f:first});
+    });
+  }
+  async trackIpv4() {
+    const event = this.event('ip4'), stop = new AbortController();
+    setTimeout(() => stop.abort(), 8000);
+    try {
+      const response = await fetch(VPN_IPV4,{credentials:'omit',cache:'no-store',signal:stop.signal});
+      const ip = response.ok ? (await response.text()).trim() : '';
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) vpnSend({...event, i:ip});
+    } catch { /* blocked, offline or slow */ }
+  }
+  // Versions b and d: the X and Esc work after 5 seconds, the link right away.
+  countdown() {
+    const close = this.part('close'), number = this.part('count');
+    let left = this.waits ? 5 : 0;
+    const set = () => {
+      close.disabled = left > 0;
+      number.hidden = !left;
+      number.textContent = left;
+    };
+    clearInterval(this.timer);
+    set();
+    if (left) this.timer = setInterval(() => { left--; set(); if (!left) clearInterval(this.timer); },1000);
+  }
+  // Designs 3 and 4: the connected app on phones, a browser visiting sites on desktop.
+  picture(country) {
+    if (this.pictured === country) return;
+    this.pictured = country;
+    const names = new Intl.DisplayNames(['en'],{type:'region'});
+    const countries = [country, ...['us','de','jp','br','gb'].filter(code => code !== country)].slice(0,4);
+    const place = code => `<img src="${flagAsset(code)}" alt="">${names.of(code.toUpperCase())}`;
+    const each = (list, html) => list.map(html).join('');
+    const check = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+    this.part('app').innerHTML = `<div class="vpn-ph"><div class="vpn-isl"></div><div class="vpn-app"><svg class="vpn-logo"><use href="#vpn-logo"/></svg><span class="vpn-st">Connected</span><div class="vpn-rows">${each(countries,(code,i) => `<span>${place(code)}${i ? '' : check}</span>`)}</div></div></div>`;
+    this.part('tour').innerHTML = `<div class="vpn-brow"><div class="vpn-bar"><i></i><i></i><i></i>${each(['youtube.com','google.com','tiktok.com','muse.ai'],(name,i) => `<span class="vpn-tab" style="--i:${i}"><span>${name}</span></span>`)}<div class="vpn-ip">${each(countries,(code,i) => `<span style="--i:${i}">${place(code)}</span>`)}</div></div><div class="vpn-views">${each([4,5,10,8],(count,i) => `<div class="vpn-view vpn-v${i}" style="--i:${i}">${'<b></b>'.repeat(count)}</div>`)}</div></div>`;
+  }
   // Returns false when there is nothing to offer, so the caller opens the site.
   offer(address, country, onContinue) {
     const site = this.root && vpnSite(address.trim());
     if (!site) return false;
     this.onContinue = onContinue;
     this.part('site').textContent = site;
+    if (this.big) requestAnimationFrame(() => setTimeout(() => this.picture(country)));
+    else this.route(country);
+    this.view = {id:vpnId(), at:performance.now()};
+    this.countdown();
+    this.root.hidden = false;
+    this.root.querySelector('.vpn-card').focus({preventScroll:true});
+    this.track('shown');
+    return true;
+  }
+  // Designs 1 and 2: the visitor's device, the app, home providers of the country.
+  route(country) {
     this.part('flag').src = flagAsset(country);
     this.part('flag').hidden = !PROXY_FLAGS[country];
     const isps = VPN_ISPS[country] || [];
@@ -2096,21 +2298,20 @@ class VpnPopup {
       return path;
     }));
     this.part('fan').parentElement.hidden = !isps.length;
-    this.root.hidden = false;
-    this.root.querySelector('.vpn-card').focus({preventScroll:true});
-    return true;
   }
-  close(proceed) {
+  close(proceed, action) {
     if (this.root.hidden) return;
     this.root.hidden = true;
+    clearInterval(this.timer);
+    this.track(action);
     document.getElementById('go').focus({preventScroll:true});
     if (proceed) this.onContinue();
   }
   key(event) {
-    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); this.close(true); return; }
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); if (!this.part('close').disabled) this.close(true,'escape'); return; }
     if (event.key !== 'Tab') return;
     // Keep keyboard focus inside the open pop-up.
-    const items = [...this.root.querySelectorAll('a[href],button')];
+    const items = [...this.root.querySelectorAll('a[href],button:not(:disabled)')];
     const edge = event.shiftKey ? items[0] : items.at(-1), active = document.activeElement;
     if (active === edge || (event.shiftKey && !items.includes(active))) {
       event.preventDefault();

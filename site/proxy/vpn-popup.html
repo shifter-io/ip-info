@@ -1,20 +1,22 @@
 <template id="vpn-popup-template">
   <div class="vpn" id="vpn-popup" role="dialog" aria-modal="true" aria-labelledby="vpn-title" hidden>
     <div class="vpn-card" tabindex="-1">
-      <button type="button" class="vpn-x" data-vpn="close" aria-label="Close and continue"><svg class="icon"><use href="#close"/></svg></button>
+      <button type="button" class="vpn-x" data-vpn="close" aria-label="Close and continue"><svg class="icon"><use href="#close"/></svg><span data-vpn="count" hidden></span></button>
       <div class="vpn-route" aria-hidden="true">
         <div class="vpn-node"><span class="vpn-device"><span class="vpn-screen"><svg class="vpn-logo"><use href="#vpn-logo"/></svg><span class="vpn-ok"><img alt="" data-vpn="flag"><i></i></span></span></span><small data-vpn="device"></small></div>
         <span class="vpn-wire"><i></i></span>
         <div class="vpn-node"><span class="vpn-hub"><svg class="vpn-logo"><use href="#vpn-logo"/></svg></span><small><b>Residential VPN</b></small></div>
         <div class="vpn-tree"><svg viewBox="0 0 100 100" preserveAspectRatio="none" data-vpn="fan"></svg><div data-vpn="isps"></div></div>
       </div>
+      <div class="vpn-mv" aria-hidden="true" data-vpn="app"></div>
       <div class="vpn-body">
-        <h2 id="vpn-title">Free Residential VPN</h2>
-        <p>Browse through <b>real residential IPs</b>: <b class="hl">205M+ IPs</b> in <b class="hl">120 countries</b>, <b>free forever</b>.</p>
-        <a class="vpn-download" data-vpn="download" target="_blank" rel="noopener"><svg><use data-vpn="glyph"/></svg><span></span></a>
+        <h2 id="vpn-title" data-vpn="title">Free Residential VPN</h2>
+        <p data-vpn="text">Browse through <b>real residential IPs</b>: <b class="hl">205M+ IPs</b> in <b class="hl">120 countries</b>, <b>free forever</b>.</p>
+        <a class="vpn-download" data-vpn="download" target="_blank" rel="noopener"><svg><use data-vpn="glyph"/></svg><span></span><svg class="vpn-out" viewBox="0 0 24 24" data-vpn="out"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <button type="button" class="vpn-go" data-vpn="continue">or open <span data-vpn="site"></span> in the browser <svg class="icon"><use href="#arrow"/></svg></button>
         <p class="vpn-offered"><a href="https://residentialvpn.io/?utm_source=ip-info.com&amp;utm_medium=web_proxy_popup&amp;utm_content=footer" target="_blank" rel="noopener"><svg class="vpn-logo"><use href="#vpn-logo"/></svg><b>Residential VPN</b></a> is a product offered by <span><img src="/assets/favicon.svg" alt=""><b>Shifter</b>, for free.</span></p>
       </div>
+      <div class="vpn-tour" aria-hidden="true" data-vpn="tour"></div>
     </div>
   </div>
 </template>
