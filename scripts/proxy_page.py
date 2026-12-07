@@ -56,9 +56,6 @@ def proxy_page(logo):
     body = body.replace('__COUNTRY_ROWS__', rows).replace('__COUNTRY_ORBITS__', rings).replace('__COUNTRY_COUNT__', str(len(countries)))
     script = 'const PROXY_FLAGS = ' + json.dumps(flags) + ';\n'
     script += "const flagAsset = code => PROXY_FLAGS[code] || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E';\n"
-    # Home internet providers shown in the Residential VPN pop-up, by country.
-    isps = json.loads((SOURCE / 'vpn-isps.json').read_text(encoding='utf-8'))
-    script += 'const VPN_ISPS = ' + json.dumps(isps, ensure_ascii=False) + ';\n'
     for filename in ['sdk-loader.js', 'country-order.js', 'country-picker.js', 'country-marquee.js', 'country-orbits.js', 'page-loading.js', 'shifter-reveal.js', 'vpn-popup.js', 'app.js']:
         source = (SOURCE / filename).read_text()
         source = re.sub(r'^import .*?;\n', '', source, flags=re.M)
