@@ -174,12 +174,13 @@ test('approved country artwork animates with the SDK blocked and respects reduce
   expect(await orbit.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
   await expect(page.locator('.orbit-flag')).toHaveCount(12);
 });
+const site='https://residentialvpn.io/?utm_source=ip-info.com&utm_medium=web_proxy_popup&utm_content=popup_4d';
 const systems={
-  macos:{platform:'MacIntel',agent:'Macintosh; Intel Mac OS X 10_15_7',label:'Download for macOS',file:'pkg'},
-  windows:{platform:'Win32',agent:'Windows NT 10.0; Win64; x64',label:'Download for Windows',file:'exe'},
-  linux:{platform:'Linux x86_64',agent:'X11; Linux x86_64',label:'Download for Linux',file:'AppImage'},
-  android:{platform:'Linux armv8l',agent:'Linux; Android 14; Pixel 8',label:'Download the Android app',file:'apk'},
-  chromebook:{platform:'Linux x86_64',agent:'X11; CrOS x86_64 14541.0.0',label:'Download the Android app',file:'apk'},
+  macos:{platform:'MacIntel',agent:'Macintosh; Intel Mac OS X 10_15_7',label:'Get it free for macOS'},
+  windows:{platform:'Win32',agent:'Windows NT 10.0; Win64; x64',label:'Get it free for Windows'},
+  linux:{platform:'Linux x86_64',agent:'X11; Linux x86_64',label:'Get it free for Linux'},
+  android:{platform:'Linux armv8l',agent:'Linux; Android 14; Pixel 8',label:'Get it free for Android'},
+  chromebook:{platform:'Linux x86_64',agent:'X11; CrOS x86_64 14541.0.0',label:'Get it free for Android'},
   iphone:{platform:'iPhone',agent:'iPhone; CPU iPhone OS 18_0 like Mac OS X'}
 };
 async function pretend(page,{platform,agent}) {
@@ -190,15 +191,16 @@ async function pretend(page,{platform,agent}) {
   },{platform,agent});
 }
 for (const [name,system] of Object.entries(systems)) test(`the Residential VPN pop-up offers the right app on ${name}`,async({page})=>{
-  await pretend(page,system);await fixture(page);await page.goto('/web-proxy?popup=1a');
+  await pretend(page,system);await fixture(page);await page.goto('/web-proxy');
   await page.locator('#address').fill('example.com');await page.locator('#go').click();
   if(!system.label) { await expect(page.locator('body')).toHaveClass(/is-browsing/);await expect(page.locator('#vpn-popup')).toHaveCount(0);return; }
   await expect(page.locator('#vpn-popup')).toBeVisible();
-  await expect(page.getByRole('link',{name:system.label,exact:true})).toHaveAttribute('href',`https://residential-vpn.b-cdn.net/residential-vpn.${system.file}`);
+  await expect(page.getByRole('link',{name:system.label,exact:true})).toHaveAttribute('href',site);
   expect(await page.evaluate(()=>window.proxyCalls)).toEqual([]);
 });
 test('the Residential VPN pop-up stays open on an outside tap, traps focus and opens the website once',async({page})=>{
-  await pretend(page,systems.macos);await fixture(page);await page.goto('/web-proxy?popup=1a');
+  await page.clock.install();
+  await pretend(page,systems.macos);await fixture(page);await page.goto('/web-proxy');
   const popup=page.locator('#vpn-popup');
   await page.locator('#go').click();await expect(popup).toBeHidden(); // Empty address.
   await page.locator('#country-trigger').click();await page.locator('#country-search').fill('Germany');
@@ -206,10 +208,9 @@ test('the Residential VPN pop-up stays open on an outside tap, traps focus and o
   for (const leave of [()=>page.getByRole('button',{name:'Close and continue'}).click(),()=>page.keyboard.press('Escape')]) {
     await page.locator('#address').fill('https://www.example.com/path');await page.locator('#go').click();
     await expect(popup).toContainText('or open example.com in the browser');
-    await expect(popup).toContainText('Vodafone');
     await popup.click({position:{x:5,y:5}});await expect(popup).toBeVisible();
     for(let i=0;i<9;i++) { await page.keyboard.press('Tab');expect(await popup.evaluate(node=>node.contains(document.activeElement))).toBe(true); }
-    await leave();await expect(popup).toBeHidden();
+    await page.clock.runFor(5100);await leave();await expect(popup).toBeHidden();
     await expect(page.locator('body')).toHaveClass(/is-browsing/);
     await page.locator('#home').click();
   }
@@ -218,43 +219,36 @@ test('the Residential VPN pop-up stays open on an outside tap, traps focus and o
     await page.setViewportSize({width,height:844});
     await page.locator('#address').fill('example.com');await page.locator('#go').click();
     expect(await popup.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
-    const inside=await popup.locator('.vpn-route').evaluate(node=>{const box=node.getBoundingClientRect();return [...node.querySelectorAll('.vpn-node,.vpn-tree')].every(part=>{const r=part.getBoundingClientRect();return r.left>=box.left&&r.right<=box.right;});});
-    expect(inside).toBe(true);
-    await page.keyboard.press('Escape');await page.locator('#home').click();
+    await page.clock.runFor(5100);await page.keyboard.press('Escape');await page.locator('#home').click();
   }
 });
-for (const design of [1,2,3,4]) for (const version of ['a','b','c','d']) test(`pop-up variation ${design}${version} shows its own words, link and X`,async({page},info)=>{
-  const variant=`${design}${version}`,waits='bd'.includes(version),visits='cd'.includes(version);
+test('the pop-up is version 4d: web proxy words, residentialvpn.io and the X after 5 seconds',async({page},info)=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.clock.install();
-  await pretend(page,systems.windows);await fixture(page);await page.goto(`/web-proxy?popup=${variant}`);
+  await pretend(page,systems.windows);await fixture(page);await page.goto('/web-proxy');
   await page.locator('#address').fill('example.com');await page.locator('#go').click();
   const popup=page.locator('#vpn-popup'),close=popup.locator('[data-vpn=close]');
   await page.clock.runFor(100);
-  await expect(popup.getByRole('heading')).toHaveText(design%2?'Free Residential VPN':'Free Web Proxy App');
-  await expect(popup.locator('.vpn-route')).toBeVisible({visible:design<3});
-  if(design>2)await expect(popup.locator('.vpn-tab')).toHaveCount(4);
-  const button=popup.getByRole('link',{name:visits?'Get it free for Windows':'Download for Windows',exact:true});
-  await expect(button).toHaveAttribute('href',visits?`https://residentialvpn.io/?utm_source=ip-info.com&utm_medium=web_proxy_popup&utm_content=popup_${variant}`:'https://residential-vpn.b-cdn.net/residential-vpn.exe');
+  await expect(popup.getByRole('heading')).toHaveText('Free Web Proxy App');
+  await expect(popup.locator('.vpn-tab')).toHaveCount(4);
+  await expect(popup.getByRole('link',{name:'Get it free for Windows',exact:true})).toHaveAttribute('href',site);
   for(const width of [1440,700,390,320]) {
     await page.setViewportSize({width,height:844});
     expect(await popup.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
     await expect(popup.locator('[data-vpn=continue]')).toBeInViewport();
-    if([1440,390].includes(width))await page.screenshot({path:info.outputPath(`${variant}-${width}.png`)});
+    if([1440,390].includes(width))await page.screenshot({path:info.outputPath(`4d-${width}.png`)});
   }
-  if(waits) {
-    await expect(close).toBeDisabled();await page.keyboard.press('Escape');await expect(popup).toBeVisible();
-    await page.clock.runFor(5100);
-  }
+  await expect(close).toBeDisabled();await page.keyboard.press('Escape');await expect(popup).toBeVisible();
+  await page.clock.runFor(5100);
   await expect(close).toBeEnabled();await close.click();await expect(popup).toBeHidden();
   await page.clock.runFor(100);
-  await expect.poll(()=>page.popupEvents.map(event=>[event.e,event.p,event.o,event.f.join()])).toEqual([['shown',variant,'windows','shown'],['close',variant,'windows','close,acted']]);
+  await expect.poll(()=>page.popupEvents.map(event=>[event.e,event.p,event.o,event.f.join()])).toEqual([['shown','4d','windows','shown'],['close','4d','windows','close,acted']]);
   expect(JSON.stringify(page.popupEvents)).not.toContain('example');
   expect(errors).toEqual([]);
 });
 test('a press on the main button is counted once per person and followed by the IPv4',async({page})=>{
   await page.context().route('https://residentialvpn.io/**',route=>route.fulfill({body:'ok'}));
-  await pretend(page,systems.windows);await fixture(page);await page.goto('/web-proxy?popup=1c');
+  await pretend(page,systems.windows);await fixture(page);await page.goto('/web-proxy');
   for(let i=0;i<2;i++) {
     await page.locator('#address').fill('example.com');await page.locator('#go').click();
     await page.locator('[data-vpn=download]').click();
