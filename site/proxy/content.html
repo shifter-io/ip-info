@@ -60,7 +60,12 @@
       <div id="viewport" class="browser-only">
         <div id="page-loading" class="page-loading" role="status" hidden>
           <div class="brand loading-brand" aria-label="IP Info by Shifter">__IP_INFO_BRAND__</div>
-          <p aria-hidden="true">Loading<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
+          <div class="loading-app" id="loading-app" hidden>
+            <svg class="loading-app-logo" aria-hidden="true"><use href="#vpn-logo"/></svg>
+            <p class="loading-app-title" id="loading-app-title"></p>
+            <a class="loading-app-get" id="loading-app-get" target="_blank" rel="noopener"><svg aria-hidden="true"><use id="loading-app-glyph"/></svg><span></span><svg class="vpn-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <p aria-hidden="true"><span id="loading-text">Loading</span><span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
           <span class="sr-only">Loading your website. Please wait.</span>
         </div>
         <div id="empty" class="viewport-message"><svg class="icon"><use href="#globe"/></svg><h2>Preparing your destination</h2><p>Your website will appear here.</p></div>

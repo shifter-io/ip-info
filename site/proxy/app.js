@@ -2,13 +2,14 @@ import {initShifterReveals} from './shifter-reveal.js';
 import {renderCountryOrbits} from './country-orbits.js';
 import {renderCountryMarquee} from './country-marquee.js';
 import {CountryPicker} from './country-picker.js';
-import {VpnPopup} from './vpn-popup.js';
+import {VpnPopup, vpnLoadingCover} from './vpn-popup.js';
 initShifterReveals();
 document.getElementById('proxy-retry').onclick = () => location.reload();
 await loadSharedSdk();
 const $ = id => document.getElementById(id);
 const countryPicker = new CountryPicker();
 const vpnPopup = new VpnPopup();
+vpnLoadingCover();
 const proxy = window.ShifterWebProxy.create({container:$('runtime-host')});
 let current = proxy.getState(), configured = false, landingScroll = 0, countriesLoaded = false, loading = false;
 function notice(text = '') { $('notice').textContent = text; $('notice').hidden = !text; }

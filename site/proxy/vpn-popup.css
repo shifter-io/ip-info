@@ -113,3 +113,13 @@
   #web-proxy .vpn-tab::before,#web-proxy .vpn-ip span,#web-proxy .vpn-view { animation: none; }
   #web-proxy .vpn-tab:first-of-type::before,#web-proxy .vpn-ip span:first-child,#web-proxy .vpn-v0 { opacity: 1; }
 }
+/* Screen shown while a website loads: the app, its button, a faded line, then "Loading your website". */
+#web-proxy .loading-app { display:flex; flex-direction:column; align-items:center; gap:20px; padding:0 20px 24px; text-align:center; background:linear-gradient(90deg,transparent,#ffffff21,transparent) bottom/min(320px,80vw) 1px no-repeat; }
+#web-proxy .loading-app[hidden], #web-proxy .loading-brand[hidden] { display:none; }
+#web-proxy .loading-app-logo { width:64px; height:64px; border-radius:15px; outline:1px solid #ffffff1f; }
+#web-proxy .page-loading .loading-app-title { margin:0; font-size:22px; line-height:28px; font-weight:600; letter-spacing:-.02em; color:#f4f6fa; text-wrap:balance; }
+#web-proxy .loading-app-get { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:44px; padding:0 20px; border-radius:8px; background:var(--blue); color:#fff; font-size:14px; font-weight:600; }
+#web-proxy .loading-app-get:hover { background:#1554b0; }
+#web-proxy .loading-app-get svg { width:18px; height:18px; fill:currentColor; }
+#web-proxy .loading-app-get .vpn-out { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+@media(max-width:640px) { #web-proxy .page-loading .loading-app-title { font-size:20px; } }
