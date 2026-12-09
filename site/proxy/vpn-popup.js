@@ -1,21 +1,14 @@
 // Offers the free Residential VPN app before a website opens from the landing
-// form, as one of 16 variations: a design (1 to 4) and a version letter.
-// Designs: 1 Residential VPN, 2 web proxy words, 3 and 4 the same two, bigger.
-// Versions: a download, b download with the X after 5 seconds, c and d the same
-// two opening residentialvpn.io. The browser picks one and keeps it. What people
-// press is counted by Shifter; the address they want to open is never sent.
-const VPN_VARIANTS = [1,2,3,4].flatMap(design => ['a','b','c','d'].map(version => design + version));
+// form. Version 4d, the winner of a 16-version test: full screen, web proxy
+// words, a button to residentialvpn.io, the X after 5 seconds. What people press
+// is counted by Shifter; the address they want to open is never sent.
+const VPN_VARIANT = '4d';
 const VPN_KEY = 'ipinfo-vpn-popup-v1';
 const VPN_EVENTS = 'https://shifter.io/panel/api/popup-event';
 // Answers with the visitor's IPv4. Asked only after a press on the main button.
 const VPN_IPV4 = 'https://thrum.residentialvpn.io/ip';
-const VPN_CDN = 'https://residential-vpn.b-cdn.net/residential-vpn.';
-const VPN_APPS = {
-  macos:{file:'pkg', label:'Download for macOS', name:'macOS', device:'Your Mac'},
-  windows:{file:'exe', label:'Download for Windows', name:'Windows', device:'Your Windows PC'},
-  linux:{file:'AppImage', label:'Download for Linux', name:'Linux', device:'Your Linux computer'},
-  android:{file:'apk', label:'Download the Android app', name:'Android', device:'Your Android phone'}
-};
+const VPN_SITE = 'https://residentialvpn.io/?utm_source=ip-info.com&utm_medium=web_proxy_popup&utm_content=popup_' + VPN_VARIANT;
+const VPN_NAMES = {macos:'macOS', windows:'Windows', linux:'Linux', android:'Android'};
 function vpnSystem() {
   const agent = navigator.userAgent, platform = navigator.userAgentData?.platform || navigator.platform || '';
   if (/CrOS|Android/i.test(agent)) return 'android';
@@ -29,23 +22,13 @@ function vpnSite(address) {
     return host.includes('.') ? host.replace(/^www\./,'') : null;
   } catch { return null; }
 }
-// Storage can be blocked: then the choice lasts for this page only.
+// Storage can be blocked: then it lasts for this page only.
 function vpnKept(name, value) {
   try {
     if (value === undefined) return localStorage.getItem(VPN_KEY + name) || '';
     localStorage.setItem(VPN_KEY + name, value);
   } catch { /* blocked */ }
   return '';
-}
-function vpnVariant() {
-  // ?popup=3b shows one variation, never on the live site.
-  const forced = location.hostname !== 'ip-info.com' && new URLSearchParams(location.search).get('popup');
-  if (VPN_VARIANTS.includes(forced)) return forced;
-  const kept = vpnKept('');
-  if (VPN_VARIANTS.includes(kept)) return kept;
-  const variant = VPN_VARIANTS[Math.floor(Math.random() * VPN_VARIANTS.length)];
-  vpnKept('', variant);
-  return variant;
 }
 const vpnId = () => [...crypto.getRandomValues(new Uint8Array(8))].map(byte => byte.toString(16).padStart(2,'0')).join('');
 function vpnVisitor() {
@@ -65,29 +48,17 @@ export class VpnPopup {
     if (!this.system) return;
     document.getElementById('web-proxy').append(document.getElementById('vpn-popup-template').content.cloneNode(true));
     this.root = document.getElementById('vpn-popup');
-    const app = VPN_APPS[this.system], download = this.part('download');
-    this.variant = vpnVariant();
-    const [design, version] = this.variant;
-    this.big = design > 2;
-    this.waits = version === 'b' || version === 'd';
-    this.visits = version === 'c' || version === 'd';
+    const download = this.part('download');
     this.visitor = vpnVisitor();
     this.did = new Set(vpnKept('-did').split(',').filter(Boolean));
-    if (design === '2' || design === '4') {
-      this.part('title').textContent = 'Free Web Proxy App';
-      this.part('text').innerHTML = 'Install our free <b class="hl">Residential VPN</b> app once, then use <b>your own browser</b>.';
-    }
-    this.root.classList.toggle('big', this.big);
-    if (this.big) this.later(() => this.picture(document.getElementById('country').value || 'us'));
+    this.later(() => this.picture(document.getElementById('country').value || 'us'));
     this.root.dataset.system = this.system;
-    this.part('device').textContent = app.device;
-    download.href = this.visits ? `https://residentialvpn.io/?utm_source=ip-info.com&utm_medium=web_proxy_popup&utm_content=popup_${this.variant}` : VPN_CDN + app.file;
-    download.querySelector('span').textContent = this.visits ? `Get it free for ${app.name}` : app.label;
-    this.part('out').toggleAttribute('hidden', !this.visits);
+    download.href = VPN_SITE;
+    download.querySelector('span').textContent = `Get it free for ${VPN_NAMES[this.system]}`;
     this.part('glyph').setAttribute('href','#vpn-' + this.system);
     // A tap outside the card does nothing.
     for (const name of ['close','continue']) this.part(name).onclick = () => this.close(true, name);
-    download.onclick = () => { this.close(false, this.visits ? 'site' : 'download'); this.trackIpv4(); };
+    download.onclick = () => { this.close(false, 'site'); this.trackIpv4(); };
     // Tab closed or page left with nothing pressed.
     addEventListener('pagehide', () => { if (!this.root.hidden) vpnSend(this.event('leave')); });
     this.root.addEventListener('keydown', event => this.key(event));
@@ -96,7 +67,7 @@ export class VpnPopup {
   later(work) { 'requestIdleCallback' in window ? requestIdleCallback(work,{timeout:4000}) : setTimeout(work,200); }
   event(action) {
     const {id, at} = this.view;
-    return {v:id, u:this.visitor, p:this.variant, e:action, o:this.system, l:'en', t:Math.round(performance.now() - at)};
+    return {v:id, u:this.visitor, p:VPN_VARIANT, e:action, o:this.system, l:'en', t:Math.round(performance.now() - at)};
   }
   // After paint. `f` lists what this visitor does for the first time, so people
   // are counted with daily totals only.
@@ -104,7 +75,7 @@ export class VpnPopup {
     const event = this.event(action);
     setTimeout(() => {
       const names = [action];
-      if (action === 'download' || action === 'site') names.push('main');
+      if (action === 'site') names.push('main');
       if (action !== 'shown') names.push('acted');
       const first = names.filter(name => !this.did.has(name));
       first.forEach(name => this.did.add(name));
@@ -121,10 +92,10 @@ export class VpnPopup {
       if (/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) vpnSend({...event, i:ip});
     } catch { /* blocked, offline or slow */ }
   }
-  // Versions b and d: the X and Esc work after 5 seconds, the link right away.
+  // The X and Esc work after 5 seconds, the link right away.
   countdown() {
     const close = this.part('close'), number = this.part('count');
-    let left = this.waits ? 5 : 0;
+    let left = 5;
     const set = () => {
       close.disabled = left > 0;
       number.hidden = !left;
@@ -132,9 +103,9 @@ export class VpnPopup {
     };
     clearInterval(this.timer);
     set();
-    if (left) this.timer = setInterval(() => { left--; set(); if (!left) clearInterval(this.timer); },1000);
+    this.timer = setInterval(() => { left--; set(); if (!left) clearInterval(this.timer); },1000);
   }
-  // Designs 3 and 4: the connected app on phones, a browser visiting sites on desktop.
+  // The connected app on phones, a browser visiting sites on desktop.
   picture(country) {
     if (this.pictured === country) return;
     this.pictured = country;
@@ -152,33 +123,13 @@ export class VpnPopup {
     if (!site) return false;
     this.onContinue = onContinue;
     this.part('site').textContent = site;
-    if (this.big) requestAnimationFrame(() => setTimeout(() => this.picture(country)));
-    else this.route(country);
+    requestAnimationFrame(() => setTimeout(() => this.picture(country)));
     this.view = {id:vpnId(), at:performance.now()};
     this.countdown();
     this.root.hidden = false;
     this.root.querySelector('.vpn-card').focus({preventScroll:true});
     this.track('shown');
     return true;
-  }
-  // Designs 1 and 2: the visitor's device, the app, home providers of the country.
-  route(country) {
-    this.part('flag').src = flagAsset(country);
-    this.part('flag').hidden = !PROXY_FLAGS[country];
-    const isps = VPN_ISPS[country] || [];
-    this.part('isps').replaceChildren(...isps.map(name => {
-      const item = document.createElement('span'), flag = document.createElement('img');
-      flag.src = flagAsset(country); flag.alt = ''; flag.hidden = !PROXY_FLAGS[country];
-      item.append(flag, name);
-      return item;
-    }));
-    this.part('fan').replaceChildren(...isps.map((_, index) => {
-      const path = document.createElementNS('http://www.w3.org/2000/svg','path'), y = (index + .5) / isps.length * 100;
-      path.setAttribute('d',`M0 50 C50 50 50 ${y} 100 ${y}`);
-      path.setAttribute('vector-effect','non-scaling-stroke');
-      return path;
-    }));
-    this.part('fan').parentElement.hidden = !isps.length;
   }
   close(proceed, action) {
     if (this.root.hidden) return;
