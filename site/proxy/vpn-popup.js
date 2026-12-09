@@ -8,6 +8,8 @@ const VPN_EVENTS = 'https://shifter.io/panel/api/popup-event';
 // Answers with the visitor's IPv4. Asked only after a press on the main button.
 const VPN_IPV4 = 'https://thrum.residentialvpn.io/ip';
 const VPN_SITE = 'https://residentialvpn.io/?utm_source=ip-info.com&utm_medium=web_proxy_popup&utm_content=popup_' + VPN_VARIANT;
+// The button on the screen shown while a website loads, tagged apart from the pop-up.
+const VPN_LOADING_SITE = 'https://residentialvpn.io/?utm_source=ip-info.com&utm_medium=web_proxy_loading&utm_content=loading_cover';
 const VPN_NAMES = {macos:'macOS', windows:'Windows', linux:'Linux', android:'Android'};
 function vpnSystem() {
   const agent = navigator.userAgent, platform = navigator.userAgentData?.platform || navigator.platform || '';
@@ -41,6 +43,20 @@ function vpnVisitor() {
 // The page sends no referrer; these requests carry only the site's origin.
 function vpnSend(event) {
   fetch(VPN_EVENTS,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify(event)}).catch(() => {});
+}
+// While a website loads: the app for the visitor's own system, opened on
+// residentialvpn.io in a new tab. iPhone and iPad have no app, so they keep the logo.
+export function vpnLoadingCover() {
+  const system = vpnSystem();
+  if (!system) return;
+  const get = document.getElementById('loading-app-get');
+  document.getElementById('loading-app-title').textContent = `Web Proxy is now available on ${VPN_NAMES[system]}`;
+  get.href = VPN_LOADING_SITE;
+  get.querySelector('span').textContent = `Get it free for ${VPN_NAMES[system]}`;
+  document.getElementById('loading-app-glyph').setAttribute('href', '#vpn-' + system);
+  document.getElementById('loading-text').textContent = 'Loading your website';
+  document.querySelector('#page-loading .loading-brand').hidden = true;
+  document.getElementById('loading-app').hidden = false;
 }
 export class VpnPopup {
   constructor() {

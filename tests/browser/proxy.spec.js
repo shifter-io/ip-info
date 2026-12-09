@@ -198,6 +198,20 @@ for (const [name,system] of Object.entries(systems)) test(`the Residential VPN p
   await expect(page.getByRole('link',{name:system.label,exact:true})).toHaveAttribute('href',site);
   expect(await page.evaluate(()=>window.proxyCalls)).toEqual([]);
 });
+test('the loading screen offers the app for this system on residentialvpn.io, in a new tab',async({page})=>{
+  await pretend(page,systems.macos);await fixture(page);await page.goto('/web-proxy');
+  const get=page.locator('#loading-app-get');
+  await expect(page.locator('#loading-app-title')).toHaveText('Web Proxy is now available on macOS');
+  await expect(get).toHaveText('Get it free for macOS');
+  await expect(get).toHaveAttribute('href','https://residentialvpn.io/?utm_source=ip-info.com&utm_medium=web_proxy_loading&utm_content=loading_cover');
+  await expect(get).toHaveAttribute('target','_blank');
+  await expect(page.locator('#loading-text')).toHaveText('Loading your website');
+});
+test('iPhone keeps the plain loading screen',async({page})=>{
+  await pretend(page,systems.iphone);await fixture(page);await page.goto('/web-proxy');
+  await expect(page.locator('#loading-app')).toBeHidden();
+  await expect(page.locator('#loading-text')).toHaveText('Loading');
+});
 test('the Residential VPN pop-up stays open on an outside tap, traps focus and opens the website once',async({page})=>{
   await page.clock.install();
   await pretend(page,systems.macos);await fixture(page);await page.goto('/web-proxy');
